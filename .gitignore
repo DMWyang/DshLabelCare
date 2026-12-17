@@ -16,3 +16,5 @@
 .env*
 *.user
 workspace.json
+!/docs/images/demo-quick.png
+!/docs/images/demo-deep.png

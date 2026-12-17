@@ -6,3 +6,4 @@
 *.manifest text eol=lf
 *.md text eol=lf
 *.ico binary
+*.png binary

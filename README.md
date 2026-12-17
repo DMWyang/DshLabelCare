@@ -6,14 +6,25 @@
 
 > **先检查，再决定是否修复。** Low 可能是正常的沙箱隔离设置。移除标签可能使程序下次以更高的完整性级别运行，也可能使沙箱失去写入权限。请先关闭相关任务，确认文件可信且确有误标。
 
+**[下载 Windows x64 单文件程序](https://github.com/DMWyang/DshLabelCare/releases/latest/download/DshLabelCare.exe)** · [发行说明与 SHA-256 校验值](https://github.com/DMWyang/DshLabelCare/releases/latest) · [MIT 许可证](LICENSE)
+
 ## 快速开始
 
-1. 在 Windows x64 上准备 .NET Framework 4.8 或更高版本。下载并解压仓库源码，在解压后的目录双击 `build.cmd`。构建使用系统自带的 C# 编译器，无需下载 NuGet 包。
-2. 运行 `output\DshLabelCare.exe`。推荐将工具放在待检查目录之外。启动后只读检查当前账户的 DSH 工作区和上级路径。
-3. 点击 **深度检查** 遍历目录内部，或拖入实际的程序文件。拖入 `.lnk` 只检查快捷方式本身。
-4. 双击结果查看完整路径与策略。按 **F5** 重查，按 **Esc** 取消扫描。
+1. 在 Windows x64 上使用 .NET Framework 4.8 或更高版本。下载 `DshLabelCare.exe`，将它放在待检查目录之外，双击运行。无需安装，建议先用普通权限启动。
+2. 启动后会只读检查当前账户的 DSH 工作区和上级路径。点击 **深度检查** 遍历目录内部，或拖入实际的程序文件。拖入 `.lnk` 只检查快捷方式本身。
+3. 双击结果查看完整路径与策略。按 **F5** 重查，按 **Esc** 取消扫描。
 
 工作区清单来自 `%USERPROFILE%\.dsh\storages\workspace.json` 中的 `tables.workspaces`。如果找不到清单或格式发生变化，可用「选择目录」手动检查。程序也支持将本地绝对路径作为启动参数，参数只触发检查。
+
+## 界面示例
+
+以下两张截图采用同一组模拟工作区数据。**快速检查** 显示工作区和上级目录均未发现 Low，目录里的文件还没有检查。
+
+![快速检查两个模拟工作区和三个上级目录](docs/images/demo-quick.png)
+
+**深度检查** 在「开发项目」的「工具」文件夹找到了显式 Low。下面的 `DemoApp.exe` 和 `settings.json` 都继承了它。遇到这种情况，应先核实文件夹的用途以及文件是否可信。
+
+![深度检查显示一个显式 Low 来源和两个继承 Low 的文件](docs/images/demo-deep.png)
 
 ## 如何看结果
 
@@ -40,8 +51,12 @@
 
 ## 开发与测试
 
-也可在允许本地脚本的 PowerShell 中运行 `& .\build.ps1` 构建。若要运行集成测试，在本地固定 NTFS 磁盘上的独立源码目录执行 `test.cmd`。测试仅在 `checks\` 下新建样本并更改样本标签，备份也在此目录。测试结束后可移除该测试目录。
+下载并解压源码，在仓库根目录双击 `build.cmd`，即可生成 `output\DshLabelCare.exe`。构建使用系统自带的 C# 编译器，无需 NuGet 包。也可在允许本地脚本的 PowerShell 中运行 `& .\build.ps1` 构建。若要运行集成测试，在本地固定 NTFS 磁盘上的独立源码目录执行 `test.cmd`。测试仅在 `checks\` 下新建样本并更改样本标签，备份也在此目录。测试结束后可移除该测试目录。
 
 测试涵盖单文件和目录的修复与回退、普通权限保持、显式 Medium 子项、同名文件替换、损坏备份、硬链接、重解析点、取消和路径去重。权限不足时部分测试会跳过。
 
 参考微软文档中的[强制完整性控制](https://learn.microsoft.com/zh-cn/windows/win32/secauthz/mandatory-integrity-control)、[标签访问权限](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-information)及[继承传播行为](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo)。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。Copyright (c) 2026 DMWyang.
